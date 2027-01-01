@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nature Fight</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7604339587981710"
+     crossorigin="anonymous"></script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>#dondur{display:none}@media(pointer:coarse){#ip{display:none}}@media(pointer:coarse) and (orientation:portrait){#dondur{display:block;position:fixed;top:40%;left:10%;right:10%;z-index:3;text-align:center;color:#fff;background:#000a;padding:8px;border-radius:8px;pointer-events:none;font:14px sans-serif}}</style>
+
 <meta name="claude:search" content="Nature Fight (Doğa Dövüşü), tarayıcıda oynanan bir süper kahraman dövüş oyunu. Alev Adam, Şimşek, Kristal ve Rüzgâr arasından kahramanını seçip yumruk, tekme, savunma ve özel güç kullanırsın. Gündüz, renkli binaların önünde üç boyutlu dövüş.">
 <style>
 :root{--rh:0px;--ro:0px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -124,7 +130,7 @@ html.rk #reklam{visibility:visible;pointer-events:auto}
 </script>
 <div id="tus"><button data-k="KeyA">◀</button><button data-k="KeyD">▶</button><button data-k="KeyW">Zıpla</button><button data-k="KeyJ">Yumruk</button><button data-k="KeyK">Tekme</button><button data-k="KeyL">Özel güç</button><button data-k="KeyS">Savun</button></div>
 <canvas id="arka" aria-hidden="true"></canvas><div id="menu"></div><div id="reklam" role="complementary" aria-label="Reklam"></div>
-<p id="ip"></p>
+<p id="ip"></p><div id="dondur">📱↻ Daha rahat oynamak için telefonu yan çevir</div>
 <script>
 /* ================= DİL / LANGUAGE — varsayılan dil: English ================= */
 const DILLER=[["en","English"],["tr","Türkçe"],["de","Deutsch"],["fr","Français"],["ru","Русский"],["ar","العربية"],["es","Español"]];
@@ -270,8 +276,8 @@ dDizgi();dYenile();
 <script>
 /* ================= REKLAM AYARLARI — burayı kendi bilgilerinle doldur ================= */
 const REKLAM={
- saglayici:"test",                   // "test" = örnek reklam (deneme) | "adsense" = gerçek reklam (YAYINLARKEN BUNU KULLAN) | "kapali" = reklamsız
- istemci:"ca-pub-XXXXXXXXXXXXXXXX",  // AdSense yayıncı kimliği
+ saglayici:"kapali",                   // "test" = örnek reklam (deneme) | "adsense" = gerçek reklam (YAYINLARKEN BUNU KULLAN) | "kapali" = reklamsız
+ istemci:"ca-pub-7604339587981710",  // AdSense yayıncı kimliği
  bannerSlot:"XXXXXXXXXX",            // AdSense banner reklam birimi kimliği (320x50)
  bannerG:320, bannerY:50,            // banner boyutu (px)
  macAraligi:2,                       // kaç maçta bir maç sonu (tam ekran) reklamı gösterilsin
@@ -1092,7 +1098,7 @@ function ipucu(){const k=c=>ad_(bag[c]);$("ip").innerHTML=`${k("KeyA")} ${k("Key
 function demoBasla(){rakip=(secim+1+(Math.random()*(KAR.length-1)|0))%KAR.length;basla();demo=true;$("kap").classList.add("demo")}
 function baslat(){try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}demo=false;$("kap").classList.remove("demo");rakip=(secim+1+(Math.random()*(KAR.length-1)|0))%KAR.length;$("menu").style.display="none";basla()}
 function menu(){durum=0;sT=0;sonAcik=false;bitSure=0;const m=$("menu"),p=document.createElement("p"),iz=document.createElement("div");
-m.style.display="flex";m.className="ana";m.innerHTML="<h2>Nature Fight</h2>";demoBasla();
+m.style.display="flex";m.className="ana";m.innerHTML="<h2>Nature Fight</h2>";demoBasla();{const l=document.createElement("a");l.href="nasil-oynanir.html";l.textContent="Nasıl oynanır · Gizlilik";l.style.cssText="color:#fff;order:99;font-size:13px;padding:8px";m.append(l)}
 p.textContent="Kahramanını seç";p.style.cssText="margin:0;font-size:14px;opacity:.7";iz.className="izgara ana";
 KAR.forEach((c,i)=>{const d=kart(c,i);d.onclick=()=>{if(kilitli(i))return kilitDlg(i,menu);secim=i;demoBasla();iz.querySelectorAll(".kart").forEach((k,j)=>k.classList.toggle("secili",j===secim&&!kilitli(j)));kaydet()};iz.append(d)});
 m.append(dg("▶ OYNA",baslat,"oyna"),p,iz,dg("⚙ Ayarlar",()=>ayarlar(0)))}
@@ -1129,7 +1135,7 @@ m.append(sek,p,dg("← Geri",menu))}
 /* ================= KİLİTLİ KAHRAMANLAR ================= */
 const GEREK=i=>i===4?3:2;          // kilidi açmak için izlenecek reklam sayısı (Siyah Leke: 3, diğerleri: 2)
 let acikK=KAR.map((_,i)=>i===0),ilr=KAR.map(()=>0),oyuncuAd="";
-const kilitli=i=>!acikK[i];
+const kilitli=i=>false; // onay gelene kadar tüm kahramanlar açık
 const kart=(c,i)=>{const d=document.createElement("button"),k=kilitli(i);d.className="kart"+(i===secim&&!k?" secili":"")+(k?" kilitli":"");
 d.style.cssText=`--a:${renkG(c.vurgu)};background:linear-gradient(135deg,${renkG(c.govde)},${renkG(c.vurgu)}bb)`;
 d.innerHTML=`<span class="ikon"><i style="clip-path:${c.sekil}"></i><b>${c.simge}</b></span><span class="yaz"><strong>${c.ad}</strong><small>${c.ozel}</small>${k?`<em class="kl">🔒 ${ilr[i]}/${GEREK(i)} reklam</em>`:""}</span>`;return d};
